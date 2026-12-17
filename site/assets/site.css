@@ -216,3 +216,37 @@ h3{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.2;let
   .logo--intro i,.word span,.ln,.m span i{transform:none!important}
   .in,.js .rv{opacity:1!important;transform:none!important}
 }
+
+/* ---------- pixel homelab ----------
+   Pixel homelab. A pixel-art server closet sits beside "One place. Everything you run." and
+   lights up the machine that matches the row you're reading. */
+.what{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.closet{position:sticky;top:max(24px,calc(50vh - 260px));order:2}
+.closet svg{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line);background:#101116}
+.what .row{grid-template-columns:34px minmax(0,1fr);gap:6px 14px;transition:opacity .4s var(--ease)}
+.what .row p{grid-column:2}
+.what .rows.has-on .row:not(.lit){opacity:.45}
+.closet .m{transition:filter .5s var(--ease),opacity .5s var(--ease);filter:saturate(0) brightness(.38)}
+.closet .m.on{filter:none}
+.closet.all .m{filter:none}
+.closet .led{opacity:.25}
+.closet .on .led,.closet.all .led{opacity:1;animation:led 1.4s steps(1) infinite}
+.closet .on .led:nth-of-type(2n),.closet.all .led:nth-of-type(2n){animation-duration:.9s}
+.closet .on .led:nth-of-type(3n),.closet.all .led:nth-of-type(3n){animation-duration:2.1s;animation-delay:-.4s}
+@keyframes led{0%{opacity:1}70%{opacity:.35}}
+.closet .tag{opacity:0;transition:opacity .35s var(--ease),transform .35s var(--ease);transform:translateY(2px)}
+.closet .tag.on{opacity:1;transform:none}
+.closet .tag text{font:400 2.7px var(--mono);fill:#f5f5f7}
+.closet .zz{animation:zz 2.6s ease-in-out infinite}
+.closet .zz:nth-of-type(2){animation-delay:-1.3s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(3px,-6px)}}
+.closet .tail{transform-origin:0 0;animation:tail 3s ease-in-out infinite}
+@keyframes tail{50%{transform:rotate(8deg)}}
+.closet .ping{opacity:0}
+.closet .on .ping,.closet.all .ping{opacity:1}
+@media (max-width:860px){
+  .what{grid-template-columns:1fr;gap:0}
+  .closet{order:0;top:0;z-index:2;margin:0 -20px 24px;padding:12px 20px 18px;background:linear-gradient(var(--bg) 82%,rgba(11,12,15,0))}
+  .closet svg{max-height:42vh;width:auto;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){.closet .m{filter:none}}
