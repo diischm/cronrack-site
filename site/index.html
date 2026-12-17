@@ -12,6 +12,7 @@
 <link rel="preload" href="/assets/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<script src="/assets/closet.js" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cronrack.xyz/">
 <meta property="og:title" content="CronRack: what needs my attention?">
@@ -60,15 +61,18 @@
   </div>
 </div></section>
 
-<section id="what"><div class="wrap">
+<section id="what"><div class="wrap what">
+  <div class="closet" aria-hidden="true"><svg id="closet" viewBox="0 10 120 100" shape-rendering="crispEdges"></svg></div>
+  <div class="what__txt">
   <h2 class="rv">One place. Everything you run.</h2>
   <p class="intro rv">The overview stays short on purpose. When something breaks you see it first, and the details are one tap away.</p>
   <div class="rows">
-    <div class="row rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>Your network</h3><p>You, router, ISP, internet. See exactly where it broke, not just that it did.</p></div>
-    <div class="row rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Hosts</h3><p>CPU, memory, disks, updates and reboots, with history and no metrics stack to run.</p></div>
-    <div class="row rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V6h4v4M13 10V6h4v4"/></svg><h3>Docker &amp; services</h3><p>Stopped containers, restart loops and failed systemd units, caught as they happen.</p></div>
-    <div class="row rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M12 22V12M20.5 7L12 12 3.5 7"/></svg><h3>Kubernetes</h3><p>Nodes, pods, Helm and Argo CD. Know when a node drops or an app drifts from Git.</p></div>
-    <div class="row rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><h3>Calm alerts</h3><p>Presets, quiet hours and a daily summary. Discord only pings you when it matters.</p></div>
+    <div class="row rv" data-m="network"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>Your network</h3><p>You, router, ISP, internet. See exactly where it broke, not just that it did.</p></div>
+    <div class="row rv" data-m="hosts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Hosts</h3><p>CPU, memory, disks, updates and reboots, with history and no metrics stack to run.</p></div>
+    <div class="row rv" data-m="docker"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V6h4v4M13 10V6h4v4"/></svg><h3>Docker &amp; services</h3><p>Stopped containers, restart loops and failed systemd units, caught as they happen.</p></div>
+    <div class="row rv" data-m="k8s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M12 22V12M20.5 7L12 12 3.5 7"/></svg><h3>Kubernetes</h3><p>Nodes, pods, Helm and Argo CD. Know when a node drops or an app drifts from Git.</p></div>
+    <div class="row rv" data-m="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><h3>Calm alerts</h3><p>Presets, quiet hours and a daily summary. Discord only pings you when it matters.</p></div>
+  </div>
   </div>
 </div></section>
 
